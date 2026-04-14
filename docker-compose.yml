@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:alpine
+    container_name: pn_postgres
+    hostname: pn_postgres
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=pn_api
+    volumes:
+      - pn_postgres:/var/lib/postgresql/data
+
+  api:
+    build: ./api
+    image: pn_api:dev
+    container_name: pn_api
+    environment:
+      - DJANGO_SETTINGS_MODULE=api.settings
+      - DJANGO_DEBUG=False
+      - DJANGO_DATABASES_ENGINE=django.db.backends.postgresql
+      - DJANGO_DATABASES_NAME=pn_api
+      - DJANGO_DATABASES_USER=postgres
+      - DJANGO_DATABASES_PASSWORD=postgres
+      - DJANGO_DATABASES_HOST=pn_postgres
+      - DJANGO_DATABASES_PORT=5432
+    depends_on:
+      - db
+
+    
+  web:
+    image: pn_web:dev
+    container_name: pn_web
+    working_dir: /app
+#    ports:
+#      - 80:3000
+#    volumes:
+#      - ./web:/app
+    command: yarn start
+
+volumes:
+  pn_postgres:

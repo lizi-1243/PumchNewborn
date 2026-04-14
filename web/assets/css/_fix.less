@@ -1,0 +1,21 @@
+// 解决引入Bootstrap后，icon与文字不平行问题
+img,
+svg {
+    vertical-align: unset;
+}
+
+// 解决引入Bootstrap后，锚点跳转过渡不舒服
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        scroll-behavior: unset;
+    }
+}
+
+// 解决Antdv的tooltip组件中，icon位置偏上问题
+.ant-form-item {
+    label {
+        > .anticon {
+            vertical-align: -0.125em;
+        }
+    }
+}

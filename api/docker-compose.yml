@@ -1,0 +1,38 @@
+# 本文件用于开发测试，部署使用仓库根目录的 `docker-compose.yml`
+
+version: "3.9"
+#####测试服务器上打包需知： 测试改为3.3 正式为3.9
+services:
+  db:
+    image: postgres:alpine
+    container_name: pn_postgres
+    hostname: pn_postgres
+    environment:
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=pn_api
+    volumes:
+      - pn_postgres:/var/lib/postgresql/data
+####测试服务器上打包需知：  以上db部分如果在测试服务器上运行docker  则需要注释掉
+
+  api:
+    build: .
+    image: bigc319/pn_api:dev
+    container_name: pn_api
+    ports:
+      - 8000:8000
+    environment:
+      - DJANGO_SETTINGS_MODULE=api.settings
+      - DJANGO_DEBUG=True
+      - DJANGO_DATABASES_ENGINE=django.db.backends.postgresql
+      - DJANGO_DATABASES_NAME=pn_api
+      - DJANGO_DATABASES_USER=postgres
+      - DJANGO_DATABASES_PASSWORD=postgres
+      - DJANGO_DATABASES_HOST=pn_postgres
+      - DJANGO_DATABASES_PORT=5432
+    depends_on:
+      - db
+####测试服务器上打包需知： 上面depend同样因为上面db 注释了 这里也要注释掉
+
+
+volumes:
+  pn_postgres:

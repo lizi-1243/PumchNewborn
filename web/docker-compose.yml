@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  web:
+    image: node:lts-alpine
+    container_name: pn_web
+    working_dir: /app
+    ports:
+      - 80:3000
+    volumes:
+      - .:/app
+    command: yarn dev

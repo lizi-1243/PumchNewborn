@@ -1,0 +1,10 @@
+// python编译的文件
+*.pyc
+
+// django生成的数据库迁移文件
+**/migrations/*
+!**/migrations/__init__.py
+
+// 开发时生成的数据库文件
+api/env.py
+db.sqlite3
